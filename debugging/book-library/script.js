@@ -6,7 +6,13 @@ window.addEventListener("load", function (e) {
 });
 
 function populateStorage() {
-  if (myLibrary.length == 0) {
+  const storedLibrary = localStorage.getItem("myLibrary");
+
+    if (storedLibrary) {
+   
+    myLibrary = JSON.parse(storedLibrary);
+  } else {
+
     let book1 = new Book("Robison Crusoe", "Daniel Defoe", "252", true);
     let book2 = new Book(
       "The Old Man and the Sea",
@@ -14,11 +20,17 @@ function populateStorage() {
       "127",
       true
     );
-    myLibrary.push(book1);
-    myLibrary.push(book2);
-    render();
+
+    myLibrary.push(book1, book2);
+
+    localStorage.setItem("myLibrary", JSON.stringify(myLibrary));
   }
 }
+
+function saveToStorage() {
+  localStorage.setItem("myLibrary", JSON.stringify(myLibrary));
+}
+
 
 const title = document.getElementById("title");
 const author = document.getElementById("author");
@@ -39,6 +51,7 @@ function submit() {
   } else {
     let book = new Book(title.value, author.value, pages.value, check.checked);
     myLibrary.push(book);
+    saveToStorage();
     render();
   }
 }
@@ -77,7 +90,7 @@ function render() {
     changeBut.className = "btn btn-success";
     wasReadCell.appendChild(changeBut);
     let readStatus = "";
-    if (myLibrary[i].check == false) {
+    if (myLibrary[i].check == true) {
       readStatus = "Yes";
     } else {
       readStatus = "No";
